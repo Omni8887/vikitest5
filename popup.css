@@ -1,0 +1,241 @@
+/* Popup overlay - prekryje celú stránku */
+.consent-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(44, 62, 80, 0.7);
+  z-index: 9999;
+  display: none; /* ZMENENÉ: pop-up je štandardne skrytý */
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+/* Hlavný popup kontajner */
+.consent-popup {
+  background: white;
+  border-radius: 15px;
+  box-shadow: 0 20px 40px rgba(107, 155, 127, 0.3);
+  max-width: 550px;
+  width: 100%;
+  max-height: 90vh;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  animation: popupFadeIn 0.4s ease-out;
+}
+
+@keyframes popupFadeIn {
+  from {
+      opacity: 0;
+      transform: scale(0.9) translateY(-20px);
+  }
+  to {
+      opacity: 1;
+      transform: scale(1) translateY(0);
+  }
+}
+
+/* Header popup */
+.popup-header {
+  background: linear-gradient(135deg, #7FA896 0%, #6B9B7F 50%, #C9B896 100%);
+  color: white;
+  padding: 25px 30px;
+  border-radius: 15px 15px 0 0;
+  text-align: center;
+  flex-shrink: 0;
+}
+
+.popup-header h2 {
+  margin: 0;
+  font-family: 'Playfair Display', serif;
+  font-size: 1.4rem;
+  font-weight: 500;
+}
+
+.popup-header .subtitle {
+  margin: 8px 0 0 0;
+  font-size: 0.9rem;
+  opacity: 0.95;
+  font-weight: 300;
+}
+
+/* Wrapper pre scrollovateľný obsah */
+.popup-scroll-wrapper {
+  overflow-y: auto;
+  flex: 1 1 auto;
+  max-height: calc(90vh - 200px); /* Upravené pre lepší priestor */
+}
+
+/* Obsah popup */
+.popup-content {
+  padding: 30px;
+}
+
+.consent-text {
+  font-size: 1rem;
+  line-height: 1.7;
+  color: #2C3E50;
+  margin-bottom: 25px;
+  text-align: justify;
+}
+
+.consent-link {
+  color: #6B9B7F;
+  text-decoration: underline;
+  font-weight: 500;
+  transition: color 0.3s ease;
+}
+
+.consent-link:hover {
+  color: #C9B896;
+}
+
+/* Checkbox kontajner */
+.checkbox-container {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin: 20px 30px;
+  padding: 15px;
+  background-color: #F5F1E8;
+  border-radius: 8px;
+  border-left: 4px solid #6B9B7F;
+}
+
+.checkbox-container input[type="checkbox"] {
+  margin-top: 3px;
+  width: 18px;
+  height: 18px;
+  accent-color: #6B9B7F;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.checkbox-container label {
+  font-size: 0.95rem;
+  color: #2C3E50;
+  cursor: pointer;
+  line-height: 1.5;
+}
+
+/* Tlačidlá - pevne dole */
+.popup-buttons {
+  display: flex;
+  gap: 15px;
+  justify-content: center;
+  padding: 20px 30px 30px 30px;
+  background: white;
+  border-radius: 0 0 15px 15px;
+  flex-shrink: 0;
+}
+
+.btn {
+  padding: 12px 30px;
+  border: none;
+  border-radius: 25px;
+  font-size: 1rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  min-width: 140px;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #7FA896 0%, #6B9B7F 50%, #C9B896 100%);
+  color: white;
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: linear-gradient(135deg, #C9B896 0%, #6B9B7F 100%);
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(107, 155, 127, 0.3);
+}
+
+.btn-primary:disabled {
+  background: #E5DED3;
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.btn-secondary {
+  background-color: transparent;
+  color: #5A8470;
+  border: 2px solid #E5DED3;
+}
+
+.btn-secondary:hover {
+  background-color: #F5F1E8;
+  border-color: #6B9B7F;
+  transform: translateY(-2px);
+}
+
+/* Responsívnosť */
+@media (max-width: 768px) {
+  .consent-popup {
+      margin: 10px;
+      max-width: calc(100% - 20px);
+  }
+  
+  .popup-header {
+      padding: 20px 25px;
+  }
+  
+  .popup-header h2 {
+      font-size: 1.2rem;
+  }
+  
+  .popup-content {
+      padding: 25px 20px;
+  }
+  
+  .consent-text {
+      font-size: 0.95rem;
+  }
+  
+  .checkbox-container {
+      margin: 20px;
+  }
+  
+  .popup-buttons {
+      flex-direction: column;
+      padding: 20px;
+  }
+  
+  .btn {
+      width: 100%;
+  }
+}
+
+/* Scrollbar styling */
+.popup-scroll-wrapper::-webkit-scrollbar {
+  width: 6px;
+}
+
+.popup-scroll-wrapper::-webkit-scrollbar-track {
+  background: #F5F1E8;
+  border-radius: 3px;
+}
+
+.popup-scroll-wrapper::-webkit-scrollbar-thumb {
+  background: #C9B896;
+  border-radius: 3px;
+}
+
+.popup-scroll-wrapper::-webkit-scrollbar-thumb:hover {
+  background: #6B9B7F;
+}
+
+@keyframes fadeOut {
+  from {
+      opacity: 1;
+      transform: scale(1);
+  }
+  to {
+      opacity: 0;
+      transform: scale(0.95);
+  }
+}
